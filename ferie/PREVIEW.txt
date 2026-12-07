@@ -1,0 +1,4 @@
+branch: ferie-czarna-gora
+commit: 95a6367
+paths: /ferie-w-czarnej-gorze/
+created: 2026-12-07 21:21
