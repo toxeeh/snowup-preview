@@ -1,4 +1,4 @@
 branch: cennik
-commit: 3076e7d
+commit: 13c1b40
 paths: /cennik/
-created: 2026-11-20 17:44
+created: 2026-12-07 22:02

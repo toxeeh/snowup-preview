@@ -240,3 +240,25 @@
 /* przełączniki i skróty też reagują na najechanie */
 .pl-seg__btn:not(.is-active):hover { background: rgba(164, 189, 26, .25); color: var(--pl-navy); }
 .pl-chip:not(.is-active):hover { background: var(--pl-green); color: var(--pl-navy); }
+
+/* ---------- Lekcje: dawny wygląd zakładek, na pełną szerokość ---------- */
+.pl .pl-classic.price-box--ski { max-width: none; width: 100%; margin: 0; padding: 0; }
+.pl .pl-classic .price-box__tabs { max-width: none; width: 100%; height: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 0 0 16px; }
+@media (min-width: 640px) { .pl .pl-classic .price-box__tabs { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .pl .pl-classic .price-box__tabs { grid-template-columns: repeat(6, 1fr); } }
+.pl .pl-classic .price-box__tabs__item { min-width: 0; width: auto; padding: 10px 12px; line-height: 1.25; height: auto; min-height: 52px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.pl .pl-classic .price-table { width: 100%; }
+.pl .pl-classic .price-table__row { width: 100%; max-width: none; height: auto; min-height: 80px; align-items: stretch; gap: 8px; }
+.pl .pl-classic .price-table__row__key { flex: 1 1 auto; width: auto; height: auto; min-height: 60px; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.pl .pl-classic .price-table__row__value { flex: 0 0 170px; width: 170px; max-width: none; height: auto; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+.pl .pl-classic .price-table__row__btn { flex: 0 0 auto; height: auto; min-height: 60px; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 640px) {
+  .pl .pl-classic .price-table__row { flex-wrap: wrap; }
+  .pl .pl-classic .price-table__row__key { flex: 1 1 100%; }
+  .pl .pl-classic .price-table__row__value { flex: 1 1 0; width: auto; }
+  .pl .pl-classic .price-table__row__btn { flex: 1 1 0; }
+}
+.pl .pl-min { display: block; font-size: 12px; font-weight: 500; opacity: .85; line-height: 1.3; }
+.pl-55 { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: #f3f7e3; border: 2px solid #dbe6a8; color: var(--pl-navy); }
+.pl-55 p { margin: 0; font-size: 15px; line-height: 1.5; }
+.pl-55__icon { font-size: 20px; line-height: 1.2; }
