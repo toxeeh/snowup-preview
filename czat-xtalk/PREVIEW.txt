@@ -1,0 +1,4 @@
+branch: czat-xtalk
+commit: e2ad855
+paths: / /cennik/ /kontakt/
+created: 2026-12-08 12:51
