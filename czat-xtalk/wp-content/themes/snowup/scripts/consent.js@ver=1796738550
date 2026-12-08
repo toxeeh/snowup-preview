@@ -163,12 +163,14 @@
       root.querySelector('[data-act="settings"]').setAttribute('aria-expanded', 'true');
     }
     root.classList.add('is-visible');
+    document.documentElement.classList.add('su-consent-open');
     var first = root.querySelector('[data-act="accept"]');
     if (first) first.focus({ preventScroll: true });
   }
 
   function hide() {
     if (root) root.classList.remove('is-visible');
+    document.documentElement.classList.remove('su-consent-open');
   }
 
   document.addEventListener('click', function (e) {

@@ -4,7 +4,7 @@
 	left: 16px;
 	right: 16px;
 	bottom: 16px;
-	z-index: 99999;
+	z-index: 2147483647; /* nad czatem X-Talk (999999) */
 	display: none;
 	justify-content: center;
 	pointer-events: none;
@@ -138,4 +138,9 @@
 	font: inherit;
 	text-decoration: underline;
 	cursor: pointer;
+}
+
+/* Dopóki baner zgód jest otwarty, czat X-Talk jest schowany — najpierw decyzja o cookies */
+html.su-consent-open #xvoice-webchat-container {
+	visibility: hidden !important;
 }
