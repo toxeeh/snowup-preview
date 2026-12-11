@@ -1,0 +1,183 @@
+/*
+ * Poprawki nadpisujące skompilowany styles/main.css (źródła SCSS nie ma w motywie).
+ * Ładowane po main.css – patrz includes/Assets.php.
+ */
+
+/* Sekcja „Nasza Kadra” (strona główna): czytelniejsze nagłówki i tekst na jasnoniebieskim tle.
+   Kontrast na #eff7fd: nagłówek #15446a 9.4:1 (było #a4bd1a 2.0:1), tekst #3e5569 7.2:1 (było 3.7:1). */
+.page-home .section-team .section-team__text {
+	color: #3e5569;
+}
+.page-home .section-team .section-team__text h3 {
+	color: #15446a;
+	position: relative;
+	padding-left: 14px;
+	margin: 28px 0 10px;
+}
+.page-home .section-team .section-team__text h3:first-child {
+	margin-top: 0;
+}
+.page-home .section-team .section-team__text h3::before { /* zielony akcent marki zostaje jako pasek przy nagłówku */
+	content: "";
+	position: absolute;
+	left: 0;
+	top: .2em;
+	bottom: .2em;
+	width: 4px;
+	border-radius: 2px;
+	background: #a4bd1a;
+}
+
+/* Tekst nie może wchodzić na granatową falę (img/team-back.png, przyklejona do dołu sekcji).
+   Oryginał miał sztywne max-height: 970px + overflow:hidden, więc dłuższy tekst spływał na falę.
+   Sekcja rośnie z treścią, a dół zostawia miejsce na falę. Obrazek 2160x690 ma ~31.9vw wysokości;
+   zmierzony najwyższy szczyt fali pod kolumną tekstu (lewa połowa) jest na 47.5% od góry obrazka,
+   więc fala zajmuje dolne 52.5% = ~16.8vw. Rezerwa: 17vw + 24px marginesu. */
+.page-home .section-team {
+	max-height: none;
+	padding-bottom: calc(17vw + 24px);
+}
+
+/* ===== Rezerwacje 24/7 (views/components/booking247.twig) =====
+   Druga, szybka linia rezerwacji – tylko w menu górnym; wyraźna, ale nie zastępuje głównego numeru.
+   Zieleń marki #a4bd1a jako tło, granat #15446a jako tekst (kontrast 4.9:1). */
+
+/* nagłówek (desktop ≥1024px): pigułka obok menu telefonów */
+.booking247-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 14px 6px 6px;
+	border-radius: 100px;
+	background: #a4bd1a;
+	color: #15446a;
+	text-decoration: none;
+	line-height: 1.1;
+	transition: background-color .2s, transform .2s;
+	white-space: nowrap;
+}
+.booking247-pill:hover { background: #b5ce2a; transform: translateY(-1px); }
+.booking247-pill__badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 30px;
+	padding: 0 9px;
+	border-radius: 100px;
+	background: #15446a;
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .3px;
+}
+.booking247-pill__text { display: flex; flex-direction: column; }
+.booking247-pill__label { font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+.booking247-pill__phone { font-size: 15px; font-weight: 700; }
+.main-header .call-wrapper:empty { display: none; }
+
+/* telefon/tablet (<1024px): ta sama pigułka w rozwijanym menu mobilnym, na całą szerokość */
+.mobile-menu__footer .booking247-pill {
+	display: flex;
+	width: 100%;
+	box-sizing: border-box;
+	margin-top: 10px;
+	padding: 8px 16px 8px 8px;
+}
+.mobile-menu__footer .booking247-pill__phone { font-size: 17px; }
+
+/* Numer na przycisku z telefonami dzwoni od razu (tel:); listę pozostałych numerów
+   rozwija słuchawka / strzałka. Kliknięcie numeru nie rozwija listy (stopPropagation w HTML). */
+.call-btn .call-btn__main {
+	color: inherit;
+	font: inherit;
+	text-decoration: none;
+	padding: 6px 0;
+}
+.call-btn .call-btn__main:hover { text-decoration: underline; text-underline-offset: 3px; }
+.call-btn .more, .call-btn > svg { cursor: pointer; }
+.mobile-menu__footer .call-btn .call-btn__main { padding: 12px 4px; margin: -8px 0; } /* większe pole do stuknięcia palcem */
+
+/* ===== Strona 404 (views/404.twig) ===== */
+.page--404 { background: #eff7fd; }
+.error-404 {
+	min-height: calc(100vh - 160px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 160px 16px 80px;
+	box-sizing: border-box;
+	text-align: center;
+}
+.error-404__inner { max-width: 640px; }
+.error-404__code {
+	font-size: clamp(96px, 18vw, 180px);
+	font-weight: 900;
+	line-height: 1;
+	color: #a4bd1a;
+	letter-spacing: -4px;
+}
+.error-404__title {
+	margin: 8px 0 16px;
+	font-size: clamp(26px, 4vw, 40px);
+	line-height: 1.15;
+	color: #15446a;
+}
+.error-404__text { margin: 0 auto 28px; max-width: 520px; font-size: 18px; line-height: 1.6; color: #3e5569; }
+.error-404__btns { flex-wrap: wrap; justify-content: center; margin-top: 0; }
+.error-404__call { margin-top: 24px; font-size: 16px; color: #3e5569; }
+.error-404__call a { color: #1361a0; font-weight: 700; }
+
+/* Snupi – maskotka (img/snupi). Stopka: w górnym pasku stopki, między logo a ikonami społecznościowymi. */
+.main-footer { position: relative; }
+.snupi-footer { position: absolute; left: 50%; top: 6px; z-index: 2; width: 92px; height: auto; transform: translateX(-50%) rotate(-6deg); pointer-events: none; }
+@media (min-width: 992px) { .snupi-footer { width: 130px; top: 0; } }
+/* 404 */
+.snupi-404 { display: block; width: 260px; max-width: 70%; height: auto; margin: 0 auto 8px; }
+
+/* Strona główna: slider 3 ofert w górnej sekcji (views/home.twig, scripts/hero-slider.js) + Snupi na zielonym stoku */
+.hs { overflow: hidden; background: #15446a; }
+.hs-track { position: absolute; inset: 0; }
+.hs-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.hs-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease; z-index: 1; }
+.hs-slide::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10, 34, 56, .78) 0%, rgba(10, 34, 56, .5) 42%, rgba(10, 34, 56, 0) 72%); }
+.hs-slide .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hs-slide .container { position: relative; z-index: 2; height: 100%; }
+.page-home .hs .hero-content { position: static; transform: none; height: auto; min-height: 0; padding-top: 172px; max-width: 640px; }
+.hs .hero-title { font-size: 46px; line-height: 1.1; margin: 0 0 14px; color: #fff; font-weight: 700; }
+.hs .hero-subtitle { max-width: 560px; }
+.hs-eyebrow { display: inline-block; margin: 0 0 12px; padding: 5px 12px; border-radius: 999px; background: #a4bd1a; color: #15446a; font-size: 14px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.hs-brand { position: absolute; z-index: 3; left: 0; right: 0; top: 118px; margin: 0 auto; max-width: 1240px; padding: 0 20px; color: rgba(255, 255, 255, .85); font-size: 15px; }
+.hs-brand span { font-weight: 700; color: #fff; }
+.hs-nav { position: absolute; z-index: 4; left: 0; right: 0; bottom: 72px; margin: 0 auto; max-width: 1240px; padding: 0 20px; display: flex; align-items: center; gap: 10px; }
+.hs-arrow { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .18); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+.hs-arrow:hover { background: rgba(255, 255, 255, .32); }
+.hs-dots { display: flex; gap: 8px; }
+.hs-dot { min-height: 44px; padding: 0 14px; border: 2px solid rgba(255, 255, 255, .45); border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; position: relative; overflow: hidden; }
+.hs-dot.is-active { border-color: #a4bd1a; background: rgba(164, 189, 26, .2); }
+.hs-dot.is-active::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: #a4bd1a; animation: hs-progress var(--hs-delay, 7s) linear forwards; }
+.hs.is-paused .hs-dot.is-active::after { animation-play-state: paused; }
+@keyframes hs-progress { to { width: 100%; } }
+.hero-arrows, .hero-footer { z-index: 3; }
+.snupi-hero { position: absolute; z-index: 5; right: 3%; bottom: 140px; width: 210px; height: auto; pointer-events: none; filter: drop-shadow(0 10px 16px rgba(10, 34, 56, .35)); animation: snupi-in .7s cubic-bezier(.2, .8, .25, 1) .3s both; }
+@media (max-width: 1199px) { .snupi-hero { width: 180px; bottom: 140px; right: 2%; } .hs .hero-title { font-size: 40px; } }
+@keyframes snupi-in { from { transform: translate(120%, -40%) rotate(8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .snupi-hero { animation: none; } .hs-slide { transition: none; } .hs-dot.is-active::after { animation: none; } }
+
+/* telefon: jak na komputerze – zdjęcie na całym slajdzie; twarze u góry kadru, tekst i przyciski na dole zdjęcia */
+@media (max-width: 767px) {
+  .page-home .hs { height: 720px; }
+  .hs-brand { top: 96px; font-size: 13px; text-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+  .hs-slide::before { background: linear-gradient(180deg, rgba(10, 34, 56, .55) 0%, rgba(10, 34, 56, 0) 24%, rgba(10, 34, 56, 0) 38%, rgba(10, 34, 56, .78) 62%, rgba(10, 34, 56, .9) 100%); }
+  .hs-slide .hero-image { object-position: 50% 0; }
+  .page-home .hs .hero-content { position: absolute; left: 20px; right: 20px; bottom: 76px; padding: 0; max-width: none; }
+  .page-home .hs .hero-content .btns-wrapper { margin-top: 14px; }
+  .hs .hero-title { font-size: 27px; }
+  .hs-eyebrow { font-size: 12px; margin-bottom: 8px; }
+  .hs-nav { bottom: 16px; justify-content: center; padding: 0 12px; }
+  .hs-dots { display: none; }
+  .hs-arrow { background: rgba(255, 255, 255, .22); }
+  .page-home .hero-arrows, .page-home .hero-footer { display: none; }
+  .snupi-hero { display: none; }
+}
+.page-home .hs .hero-content .btns-wrapper { margin-top: 24px; }
+.hs.hero::after { display: none; }

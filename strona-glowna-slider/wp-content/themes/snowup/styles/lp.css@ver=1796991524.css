@@ -1,0 +1,86 @@
+/* Strony docelowe /szkolka/ i /akademie/ (views/school.twig, views/academy.twig). Bazują na komponentach fr-* z styles/ferie.css. */
+
+/* hero: zdjęcie z ACF strony, niższe niż na Ferie, żeby cennik był bliżej */
+.lp-hero { min-height: 520px; background: linear-gradient(180deg, rgba(10, 34, 56, .45) 0%, rgba(10, 34, 56, .82) 65%), var(--fr-hero) center 40% / cover no-repeat; }
+@media (min-width: 768px) { .lp-hero { min-height: 560px; } }
+.lp-hero h1 { font-size: 34px; }
+@media (min-width: 768px) { .lp-hero h1 { font-size: 46px; } }
+
+/* pasek zaufania pod hero */
+.lp-trust { background: #15446a; color: #fff; }
+.lp-trust ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; max-width: 1080px; margin: 0 auto; padding: 14px 16px; list-style: none; font-size: 15px; font-weight: 600; }
+.lp-trust li { position: relative; padding-left: 22px; }
+.lp-trust li::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 8px; border-left: 3px solid #a4bd1a; border-bottom: 3px solid #a4bd1a; transform: translateY(-70%) rotate(-45deg); }
+
+/* /szkolka/: kafelki z linkami */
+.lp-boxes { padding-top: 56px; }
+.lp-box-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; }
+.lp-link { color: #1361a0; font-weight: 600; text-decoration: underline; }
+.lp-price-hint { margin: -8px 0 20px; color: #3e5569; font-size: 16px; text-align: center; }
+
+/* /akademie/: wybór akademii */
+.lp-chooser { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 20px; margin-bottom: 20px; }
+.lp-seg { display: inline-flex; padding: 4px; border-radius: 14px; background: #eff7fd; }
+.lp-seg__btn { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: transparent; font: inherit; font-size: 16px; font-weight: 600; color: #15446a; cursor: pointer; }
+.lp-seg__btn.is-active { background: #1361a0; color: #fff; }
+.lp-age { margin-bottom: 0; }
+.lp-age select { min-width: 200px; }
+.lp-chooser__empty { margin: 0 0 16px; padding: 14px 16px; border-radius: 12px; background: #fff7e6; color: #6b4b00; }
+.lp-cards .fr-card { transition: opacity .2s, box-shadow .2s, outline-color .2s; outline: 3px solid transparent; }
+.lp-cards .fr-card.is-match { outline-color: #a4bd1a; }
+.lp-cards .fr-card[hidden] { display: none; }
+.fr-tag--snowboard { background: #eef6dc; color: #55690a; }
+
+/* /akademie/: tabela akademii świątecznych – na telefonie karta zamiast 4 kolumn (wcześniej wychodziła poza ekran) */
+.lp-academy-table { overflow-x: clip; }
+@media (max-width: 767px) {
+  .price-table.academy .price-table__row { grid-template-columns: 1fr auto; }
+  .price-table.academy .price-table__row__title,
+  .price-table.academy .price-table__row__info { grid-column: 1 / -1; }
+  .price-table.academy .price-table__row__info { padding-top: 0; }
+  .price-table.academy .price-table__row__value { margin: 0 0 14px 14px; justify-self: start; }
+  .price-table.academy .price-table__row .btn { margin: 0 14px 14px 0; }
+}
+
+/* FAQ i baner Ferie */
+.lp .fr-wrap { padding-bottom: 40px; }
+.lp-ferie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 40px; padding: 22px 24px; border-radius: 18px; background: #15446a; color: #e8f0f7; }
+.lp-ferie b { display: block; font-size: 20px; color: #fff; margin-bottom: 4px; }
+
+/* przycisk przyklejony na dole ekranu (telefon), chowany przy cenniku / wyborze */
+.lp-sticky { display: none; }
+@media (max-width: 767px) {
+  .lp-sticky { display: block; position: fixed; left: 12px; right: 84px; bottom: 12px; z-index: 50; transition: transform .2s, opacity .2s; }
+  .lp-sticky .fr-btn { width: 100%; box-shadow: 0 8px 24px rgba(10, 34, 56, .3); }
+  .lp-sticky.is-hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
+}
+
+/* kotwice nie chowają się pod przyklejonym nagłówkiem */
+#cennik, #wybierz, #swiateczne, #terminy, #pytania { scroll-margin-top: 96px; }
+
+/* nadtytuł sekcji */
+.lp-kicker { margin: 0 0 6px; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #7f9612; }
+
+/* akademie świąteczne: karta na dyscyplinę, warianty 3/5 dni z terminami */
+.lp-holiday-wrap .fr-section { margin-top: 24px; }
+.lp-holiday { display: grid; gap: 16px; }
+@media (min-width: 800px) { .lp-holiday { grid-template-columns: repeat(2, 1fr); } }
+.lp-variant { padding: 14px 0; border-top: 2px solid #eff7fd; }
+.lp-variant__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.lp-variant__head b { font-size: 18px; color: #15446a; }
+.lp-terms { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-term { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 14px; border-radius: 12px; border: 2px solid #dbe9f5; font-weight: 700; color: #15446a !important; text-decoration: none !important; }
+.lp-term span { padding: 5px 10px; border-radius: 8px; background: #1361a0; color: #fff; font-size: 13px; }
+.lp-term:hover { border-color: #a4bd1a; }
+.lp-term:hover span { background: #a4bd1a; color: #15446a; }
+.lp-note { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #eff7fd; color: #15446a; font-size: 15px; line-height: 1.5; }
+
+/* Snupi (img/snupi) przy nagłówkach sekcji i w pustym wyniku wyboru */
+.lp-snupi-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.lp-snupi-head h2 { margin-bottom: 12px; }
+.lp-snupi { height: auto; flex: none; pointer-events: none; }
+.lp-snupi--head { width: 88px; margin: -24px 0 0; }
+.lp-snupi--faq { width: 84px; }
+@media (min-width: 768px) { .lp-snupi--head { width: 130px; margin-top: -40px; } .lp-snupi--faq { width: 120px; } }
+.lp-chooser__empty:not([hidden]) { display: flex; align-items: center; gap: 14px; }
+.lp-snupi--empty { width: 90px; }
