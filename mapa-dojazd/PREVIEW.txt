@@ -1,0 +1,4 @@
+branch: info-kafelki
+commit: aad91f5
+paths: /
+created: 2026-12-11 17:00

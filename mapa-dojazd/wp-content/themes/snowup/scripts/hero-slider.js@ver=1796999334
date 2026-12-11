@@ -1,0 +1,58 @@
+/* Prosty slider w górnej sekcji strony głównej (views/home.twig, style .hs-* w custom.css).
+   Zmiana co 7 s, pauza po najechaniu/fokusie i na stałe po ręcznym przełączeniu; przy „ogranicz ruch” bez automatu.
+   Kliknięcia przycisków idą do dataLayer jako hero_click (slajd, numer). */
+(function () {
+  var root = document.querySelector('[data-hs]');
+  if (!root) return;
+  var slides = Array.prototype.slice.call(root.querySelectorAll('[data-hs-slide]'));
+  var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hs-dot]'));
+  var DELAY = 7000, cur = 0, timer = null, stopped = false, hover = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.style.setProperty('--hs-delay', DELAY / 1000 + 's');
+
+  function show(i) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (s, k) {
+      var on = k === cur;
+      s.classList.toggle('is-active', on);
+      if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+      s.querySelectorAll('a').forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+      if (on) { var img = s.querySelector('img[loading="lazy"]'); if (img) img.loading = 'eager'; }
+    });
+    dots.forEach(function (d, k) {
+      d.classList.remove('is-active');
+      if (k === cur) { void d.offsetWidth; d.classList.add('is-active'); }
+    });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (stopped || reduce || hover || document.hidden) return;
+    timer = setTimeout(function () { show(cur + 1); schedule(); }, DELAY);
+  }
+  function manual(i) { stopped = true; root.classList.add('is-paused'); clearTimeout(timer); show(i); }
+
+  root.querySelector('[data-hs-prev]').addEventListener('click', function () { manual(cur - 1); });
+  root.querySelector('[data-hs-next]').addEventListener('click', function () { manual(cur + 1); });
+  dots.forEach(function (d) { d.addEventListener('click', function () { manual(+d.getAttribute('data-hs-dot')); }); });
+  root.addEventListener('mouseenter', function () { hover = true; root.classList.add('is-paused'); clearTimeout(timer); });
+  root.addEventListener('mouseleave', function () { hover = false; if (!stopped) { root.classList.remove('is-paused'); show(cur); schedule(); } });
+  root.addEventListener('focusin', function () { manual(cur); });
+  document.addEventListener('visibilitychange', schedule);
+
+  // przesunięcie palcem na telefonie
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) manual(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-track^="hero-"]');
+    if (a && window.dataLayer) window.dataLayer.push({ event: 'hero_click', hero_slide: slides[cur].getAttribute('data-hs-name'), hero_index: cur + 1, hero_cta: a.textContent.trim() });
+  });
+
+  if (reduce) root.classList.add('is-paused');
+  schedule();
+})();
