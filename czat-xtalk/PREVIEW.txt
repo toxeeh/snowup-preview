@@ -1,4 +1,0 @@
-branch: czat-xtalk
-commit: fb607ff
-paths: / /cennik/ /kontakt/
-created: 2026-12-08 17:17
