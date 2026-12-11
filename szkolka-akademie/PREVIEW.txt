@@ -1,0 +1,4 @@
+branch: snupi
+commit: 732ef8a
+paths: /szkolka/ /akademie/
+created: 2026-12-11 13:17

@@ -1,0 +1,56 @@
+/* Strony docelowe /szkolka/ i /akademie/: przełączanie zakładki cennika z linku, wybór akademii, przyklejony przycisk. */
+(function () {
+  // Link z data-lp-tab="N" otwiera zakładkę N cennika (#table-N) i przewija do cennika.
+  document.querySelectorAll('[data-lp-tab]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var tab = document.querySelector('[data-tab-target="#table-' + a.getAttribute('data-lp-tab') + '"]');
+      if (tab) tab.click();
+    });
+  });
+
+  // Wybór akademii wg dyscypliny i wieku.
+  var chooser = document.querySelector('[data-lp-chooser]');
+  if (chooser) {
+    var sport = '';
+    var ageSel = chooser.querySelector('[data-lp-age]');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-lp-card]'));
+    var empty = document.querySelector('[data-lp-empty]');
+    var apply = function () {
+      var age = parseInt(ageSel.value, 10);
+      var shown = 0;
+      cards.forEach(function (c) {
+        var okSport = !sport || c.dataset.sport === sport;
+        var okAge = isNaN(age) || (age >= +c.dataset.min && age <= +c.dataset.max);
+        c.hidden = !(okSport && okAge);
+        c.classList.toggle('is-match', okSport && okAge && (!!sport || !isNaN(age)));
+        if (!c.hidden) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+      if (window.dataLayer && (sport || !isNaN(age))) {
+        window.dataLayer.push({ event: 'akademie_wybor', lp_sport: sport || 'wszystkie', lp_age: isNaN(age) ? '' : age, lp_matches: shown });
+      }
+    };
+    chooser.querySelectorAll('[data-lp-sport]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        sport = b.getAttribute('data-lp-sport');
+        chooser.querySelectorAll('[data-lp-sport]').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        apply();
+      });
+    });
+    ageSel.addEventListener('change', apply);
+  }
+
+  // Przycisk na dole ekranu (telefon): chowany, gdy widać cennik / wybór akademii albo stopkę.
+  var sticky = document.querySelector('[data-lp-sticky]');
+  if (sticky && 'IntersectionObserver' in window) {
+    var targets = ['#cennik', '#wybierz', 'footer'].map(function (s) { return document.querySelector(s); }).filter(Boolean);
+    var visible = new Set();
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+      sticky.classList.toggle('is-hidden', visible.size > 0 || window.scrollY < 300);
+    }, { threshold: 0.05 });
+    targets.forEach(function (t) { io.observe(t); });
+    window.addEventListener('scroll', function () { sticky.classList.toggle('is-hidden', visible.size > 0 || window.scrollY < 300); }, { passive: true });
+    sticky.classList.add('is-hidden');
+  }
+})();
